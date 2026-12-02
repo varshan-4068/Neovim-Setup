@@ -89,33 +89,33 @@ return {
 			-- 	matching = { disallow_symbol_nonprefix_matching = false }
 			-- }),
 		}
-		vim.api.nvim_create_autocmd({ "bufRead", "BufNewFile" }, {
-			pattern = "*.sh",
-			callback = function() vim.bo.filetype = "sh" end,
-		})
-		vim.api.nvim_create_autocmd({ "bufRead", "BufNewFile" }, {
-			pattern = "*.txt",
-			callback = function() vim.bo.filetype = "text" end,
-		})
-		vim.api.nvim_create_autocmd({ "bufRead", "BufNewFile","BufWritePost" }, {
-			pattern = "*.md",
-			callback = function() vim.bo.filetype = "markdown" end,
-		})
-		vim.api.nvim_create_autocmd({ "bufRead", "BufNewFile" }, {
-			pattern = "*.conf",
-			callback = function() vim.bo.filetype = "conf" end,
-		})
-		vim.api.nvim_create_autocmd({ "bufRead", "BufNewFile" }, {
-			pattern = "*.py",
-			callback = function() vim.bo.filetype = "python" end,
-		})
-		vim.api.nvim_create_autocmd({ "bufRead", "BufNewFile" }, {
-			pattern = "*.jsonc",
-			callback = function() vim.bo.filetype = "jsonc" end,
-		})
-		vim.api.nvim_create_autocmd({ "bufRead", "BufNewFile" }, {
-			pattern = "*.lua",
-			callback = function() vim.bo.filetype = "lua" end,
+ 		vim.api.nvim_create_autocmd({ "bufRead", "BufNewFile" }, {
+ 			pattern = "*.sh",
+ 			callback = function() vim.bo.filetype = "sh" end,
+ 		})
+ 		vim.api.nvim_create_autocmd({ "bufRead", "BufNewFile" }, {
+ 			pattern = "*.txt",
+ 			callback = function() vim.bo.filetype = "text" end,
+ 		})
+ 		vim.api.nvim_create_autocmd({ "bufRead", "BufNewFile","BufWritePost" }, {
+ 			pattern = "*.md",
+ 			callback = function() vim.bo.filetype = "markdown" end,
+ 		})
+ 		vim.api.nvim_create_autocmd({ "bufRead", "BufNewFile" }, {
+ 			pattern = "*.conf",
+ 			callback = function() vim.bo.filetype = "conf" end,
+ 		})
+ 		vim.api.nvim_create_autocmd({ "bufRead", "BufNewFile" }, {
+ 			pattern = "*.py",
+ 			callback = function() vim.bo.filetype = "python" end,
+ 		})
+ 		vim.api.nvim_create_autocmd({ "bufRead", "BufNewFile" }, {
+ 			pattern = "*.jsonc",
+ 			callback = function() vim.bo.filetype = "jsonc" end,
+ 		})
+ 		vim.api.nvim_create_autocmd({ "bufRead", "BufNewFile" }, {
+ 			pattern = "*.lua",
+ 			callback = function() vim.bo.filetype = "lua" end,
 		})
 	end,
 }

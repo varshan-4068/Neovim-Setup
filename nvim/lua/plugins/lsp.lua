@@ -1,36 +1,5 @@
 return {
 	{
-		"williamboman/mason.nvim",
-		config = function()
-			require("mason").setup({
-				ui = {
-					icons = {
-						package_installed = "✓",
-						package_pending = "➜",
-						package_uninstalled = "✗",
-					},
-				},
-			})
-		end,
-	},
-	{
-		"williamboman/mason-lspconfig.nvim",
-		config = function()
-			require("mason-lspconfig").setup({
-				ensure_installed = {
-					"lua_ls",
-					"pyright",
-					"cssls",
-					"html",
-					"ts_ls",
-					"clangd",
-					"bashls",
-					"markdown_oxide",
-				},
-			})
-		end,
-	},
-	{
 		"neovim/nvim-lspconfig",
 		config = function()
 			vim.lsp.config("lua_ls", {
@@ -42,41 +11,50 @@ return {
 					},
 				},
 			})
-			vim.lsp.config("eslint", {})
-			vim.lsp.config("stylelint", {})
-			vim.lsp.config("pyright", {})
-			vim.lsp.config("html", {})
-			vim.lsp.config("bashls", {})
-			vim.lsp.config("markdown_oxide", {})
-			vim.lsp.config("cssls", {})
-			vim.lsp.config("ccls", {})
-			vim.lsp.config("ts_ls", {})
-			vim.lsp.config("lua_ls", {})
-			vim.lsp.config("rust-analyzer", {
-				cargo = {
-					allFeatures = true,
-					loadOutDirsFromCheck = true,
-					runBuildScripts = true,
-				},
-				checkOnSave = {
-					allFeatures = true,
-					command = "cargo clippy",
-					extraArgs = {
-						"--",
-						"--no-deps",
-						"-Dclippy::correctness",
-						"-Dclippy::complexity",
-						"-Wclippy::perf",
-						"-Wclippy::pedantic",
+			vim.lsp.config("rust_analyzer", {
+				settings = {
+					["rust-analyzer"] = {
+						cargo = {
+							allFeatures = true,
+						},
+						check = {
+							command = "clippy",
+						},
 					},
 				},
 			})
+			vim.lsp.enable({
+				"lua_ls",
+				"pyright",
+				"cssls",
+				"html",
+				"bashls",
+				"markdown_oxide",
+				"ts_ls",
+				"clangd",
+				"rust_analyzer",
+        "docker_language_server",
+        "kotlin_lsp",
+        "jsonls",
+        "dockerls",
+        "nginx_language_server",
+        "postgres_lsp",
+        "sqls",
+        "stylua",
+        "tailwindcss",
+        "terraformls",
+        "wasm_language_tools",
+        "yls-yara",
+        "zls",
+        "golangci_lint_ls",
+        "asm-lsp"
+			})
+			vim.diagnostic.config({
+				virtual_text = true,
+				signs = true,
+				underline = false,
+				update_in_insert = false,
+			})
 		end,
 	},
-	vim.diagnostic.config({
-		virtual_text = true,
-		signs = true,
-		underline = false,
-		update_in_insert = false,
-	}),
 }

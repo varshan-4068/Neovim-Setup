@@ -8,7 +8,6 @@ vim.opt.smartcase = true
 vim.opt.cursorline = true
 vim.opt.termguicolors = true
 vim.opt.background = "dark"
-vim.opt.winborder = "single"
 vim.opt.splitright = false
 vim.opt.scrolloff = 3
 vim.opt.clipboard = "unnamedplus"
@@ -24,5 +23,6 @@ vim.opt.splitbelow = true
 vim.o.hlsearch = true
 vim.o.incsearch = true
 vim.opt.linebreak = true
-vim.opt.guicursor = 'n-i-v-c-sm:block,ci-ve:hor25,r-cr-o:hor20'
+vim.opt.guicursor = "n-v-c:block-Cursor,i-ci-ve:ver25-Cursor,r-cr:hor20-Cursor,a:blinkon0-Cursor"
 vim.opt.winbar = " "
+vim.opt.fillchars = { eob = " " }

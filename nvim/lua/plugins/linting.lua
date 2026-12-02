@@ -9,6 +9,16 @@ return {
 			html = { "htmlhint" },
 			rust = { "clippy" },
 			sql = { "sqlfluff" },
+      makefile = { "checkmake" },
+      kotlin = { "ktlint" },
+      postgres = { "postgres_lsp" },
+      webassembly = { "wasm_language_tools" },
+      yaml = { "yamllint" },
+      zig = { "zlint" },
+      json = { "jsonlint" },
+      typescript = { "eslint_d" },
+      javascript = { "eslint_d" },
+      css = { "stylelint" },
 		}
 
 		vim.api.nvim_create_autocmd({ "BufWritePost" }, {
